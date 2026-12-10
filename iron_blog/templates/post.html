@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} — IRON BLOG{% endblock %}
+{% block content %}
+<a href="{{ url_for('index') }}">← К публикациям</a>
+<h1>{{ post.title }}</h1>
+<p class="muted">{{ post.created_at[:10] }}</p>
+<img class="main-image" src="{{ url_for('uploaded', name=post.main_image) }}" alt="{{ post.title }}">
+<p class="post-text">{{ post.content }}</p>
+<h2>Галерея</h2>
+<div class="gallery">
+    {% for image in gallery %}
+    <a href="{{ url_for('uploaded', name=image.image_path) }}">
+        <img src="{{ url_for('uploaded', name=image.image_path) }}" alt="Дополнительное изображение {{ loop.index }}">
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

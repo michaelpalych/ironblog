@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Вход администратора</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form class="editor" method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label>Пароль<input type="password" name="password" required></label>
+    <button>Войти</button>
+</form>
+{% endblock %}

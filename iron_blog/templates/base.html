@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}IRON BLOG{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <nav>
+        <a class="brand" href="{{ url_for('index') }}">IRON BLOG</a>
+        <a href="{{ url_for('index') }}">Главная</a>
+        {% if session.get('admin') %}
+            <a href="{{ url_for('create') }}">Добавить запись</a>
+            <form method="post" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf" value="{{ session.csrf }}">
+                <button>Выйти</button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('login') }}">Вход</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer>IRON BLOG · Блог о силовых тренировках</footer>
+</body>
+</html>
