@@ -15,7 +15,6 @@ POSTS = [
 
 
 def illustration(label, number, detail=False):
-    # Simple original graphic, not a photograph.
     image = Image.new('RGB', (800, 480), '#242424')
     draw = ImageDraw.Draw(image)
     font = ImageFont.load_default(size=35)
