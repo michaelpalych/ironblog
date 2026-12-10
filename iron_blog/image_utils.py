@@ -4,7 +4,6 @@ from .database import UPLOADS
 
 
 def save_image(file):
-    # Decode the actual image instead of trusting the filename.
     with Image.open(file) as original:
         if original.format not in ('JPEG', 'PNG', 'WEBP'):
             raise ValueError('Only JPEG, PNG and WEBP are supported')
